@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Privacy & Support</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for fixed navbar */
+        }
+        
+        /* Rating stars animation */
+        .rating-star {
+            transition: all 0.2s ease;
+        }
+        .rating-star:hover {
+            transform: scale(1.2);
+        }
+
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 200px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg mr-2 nav-icon-bg transition-colors duration-500">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-gray-800">App Support</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#privacy" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 nav-link">Privacy Policy</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 nav-link">Contact</a>
+                    <a href="#support" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 nav-link">Support</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <!-- Removed inline onclick="toggleMobileMenu()" as it is now handled by the JS below -->
+                <a href="#privacy" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 nav-mobile-link transition-colors">Privacy Policy</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 nav-mobile-link transition-colors">Contact</a>
+                <a href="#support" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 nav-mobile-link transition-colors">Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-500 to-indigo-700 text-white pt-32 pb-24 transition-all duration-500" id="home">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Help Center</h1>
+            <p class="text-xl md:text-2xl opacity-90 font-light max-w-2xl mx-auto">Transparent privacy policies and dedicated support for your peace of mind.</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#privacy" class="bg-white/20 backdrop-blur-sm border border-white/40 hover:bg-white/30 text-white px-6 py-3 rounded-full font-semibold transition-all transform hover:-translate-y-1">
+                    Read Policy
+                </a>
+                <a href="#support" class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 header-cta-btn">
+                    Get Support
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto -mt-10 px-4 relative z-10 pb-20">
+        
+        <!-- Privacy Policy Section -->
+        <section id="privacy" class="mb-10 bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100">
+            <div class="flex items-center mb-8 border-b border-gray-100 pb-4">
+                <div class="bg-blue-100 p-4 rounded-2xl mr-5 transition-colors duration-500 icon-bg-target">
+                    <i class="fas fa-shield-alt text-blue-600 text-2xl transition-colors duration-500 icon-text-target"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800">Privacy Policy</h2>
+                    <p class="text-gray-500 text-sm mt-1">Last updated: October 2023</p>
+                </div>
+            </div>
+            
+            <div class="prose max-w-none text-gray-600 leading-relaxed">
+                <p class="mb-6 text-lg">
+                    My Apps respect your preferences concerning the treatment of features provided by mobile devices that we
+                    may use. This Privacy Policy explains what kind of features we use. Please take a moment to familiarize
+                    yourself with our privacy practices.
+                </p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-5 mb-8 rounded-r-lg">
+                    <h4 class="text-amber-800 font-bold mb-2 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Important Agreement</h4>
+                    <p class="text-amber-700 text-sm">
+                        BY INSTALLING THE APPS ON YOUR MOBILE DEVICE, ENTERING INTO, CONNECTING TO, ACCESSING AND/OR USING THE
+                        APPS, YOU AGREE TO THE TERMS AND CONDITIONS SET FORTH IN THIS PRIVACY POLICY.
+                    </p>
+                </div>
+
+                <h3 class="text-xl font-bold mt-8 mb-4 text-gray-800 flex items-center">
+                    <i class="fas fa-external-link-alt mr-3 text-gray-400 text-sm"></i>
+                    Links to third-party websites
+                </h3>
+                <p class="mb-4">
+                    The Apps may contain links to other websites and online services, including third-party advertisements.
+                    If you choose to click through to one of these other websites or online services, please note that any
+                    information you may provide will be subject to the privacy policy and other terms and conditions of that
+                    websites or service.
+                </p>
+                <p>
+                    We do not control third-party websites or services. Before providing any information to any third-party 
+                    website or service, we encourage you to review their privacy policy.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-10 bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100">
+            <div class="flex items-center mb-8 border-b border-gray-100 pb-4">
+                <div class="bg-blue-100 p-4 rounded-2xl mr-5 transition-colors duration-500 icon-bg-target">
+                    <i class="fas fa-envelope-open-text text-blue-600 text-2xl transition-colors duration-500 icon-text-target"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Contact Us</h2>
+            </div>
+            
+            <div class="prose max-w-none text-gray-600">
+                <p class="mb-6 text-lg">
+                    If you have any questions regarding privacy while using the Apps, or have questions about our practices,
+                    please feel free to reach out.
+                </p>
+                <div class="bg-blue-50 rounded-xl p-6 flex items-center justify-between flex-wrap gap-4 transition-colors duration-500 contact-bg-target border border-blue-100 contact-border-target">
+                    <div class="flex items-center">
+                        <div class="bg-white p-3 rounded-full shadow-sm mr-4">
+                            <i class="fas fa-at text-blue-500 contact-icon-target"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Email Support</p>
+                            <a href="mailto:app_contact@gmail.com" class="text-xl font-bold text-blue-700 hover:text-blue-900 transition-colors duration-300 contact-link-target">
+                                app_contact@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                    <a href="mailto:app_contact@gmail.com" class="px-6 py-2 bg-white text-gray-700 font-semibold rounded-lg shadow-sm hover:shadow-md transition-all text-sm border border-gray-200">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Feedback Section -->
+        <section id="support" class="bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100">
+            <div class="flex items-center mb-8 border-b border-gray-100 pb-4">
+                <div class="bg-blue-100 p-4 rounded-2xl mr-5 transition-colors duration-500 icon-bg-target">
+                    <i class="fas fa-headset text-blue-600 text-2xl transition-colors duration-500 icon-text-target"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Technical Support</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <h3 class="font-bold text-gray-800 mb-3">How can we help?</h3>
+                    <p class="text-gray-600 text-sm mb-6">
+                        We value your feedback! Please help us improve our service by sharing your experience.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-sm text-gray-600">24/7 Response Time</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-sm text-gray-600">Dedicated Team</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-sm text-gray-600">Secure Handling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <form id="feedbackForm" class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="username" name="username" 
+                                           class="pl-10 w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none input-focus-target"
+                                           placeholder="Your Name" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-envelope text-gray-400"></i>
+                                    </div>
+                                    <input type="email" id="email" name="email" 
+                                           class="pl-10 w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none input-focus-target"
+                                           placeholder="name@example.com" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="feedback" class="block text-sm font-medium text-gray-700 mb-1">Issue Description</label>
+                            <textarea id="feedback" name="feedback" rows="4"
+                                      class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none input-focus-target"
+                                      placeholder="Please describe the issue or your feedback..." required></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Rate Experience</label>
+                            <div class="flex items-center space-x-1 bg-gray-50 p-3 rounded-xl inline-block border border-gray-200">
+                                <span class="rating-star text-2xl text-gray-300 cursor-pointer p-1" data-val="1">★</span>
+                                <span class="rating-star text-2xl text-gray-300 cursor-pointer p-1" data-val="2">★</span>
+                                <span class="rating-star text-2xl text-gray-300 cursor-pointer p-1" data-val="3">★</span>
+                                <span class="rating-star text-2xl text-gray-300 cursor-pointer p-1" data-val="4">★</span>
+                                <span class="rating-star text-2xl text-gray-300 cursor-pointer p-1" data-val="5">★</span>
+                                <span id="rating-text" class="ml-3 text-sm text-gray-500 font-medium min-w-[80px]">Select...</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-4 px-6 rounded-xl font-bold hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center shadow-md btn-target">
+                            <i class="fas fa-paper-plane mr-2"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center justify-center md:justify-start">
+                        <i class="fas fa-cube text-blue-500 mr-2"></i> App Support
+                    </h3>
+                    <p class="text-gray-400 text-sm">Making digital life easier, one tap at a time.</p>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="#privacy" class="text-gray-400 hover:text-white transition duration-300 flex flex-col items-center group">
+                        <span class="bg-gray-800 p-2 rounded-full mb-1 group-hover:bg-gray-700 transition-colors"><i class="fas fa-shield-alt"></i></span>
+                        <span class="text-xs">Privacy</span>
+                    </a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition duration-300 flex flex-col items-center group">
+                        <span class="bg-gray-800 p-2 rounded-full mb-1 group-hover:bg-gray-700 transition-colors"><i class="fas fa-envelope"></i></span>
+                        <span class="text-xs">Contact</span>
+                    </a>
+                    <a href="#support" class="text-gray-400 hover:text-white transition duration-300 flex flex-col items-center group">
+                        <span class="bg-gray-800 p-2 rounded-full mb-1 group-hover:bg-gray-700 transition-colors"><i class="fas fa-headset"></i></span>
+                        <span class="text-xs">Support</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-xs">
+                <p>&copy; 2025 App Support Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <div id="successMessage" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 p-8 max-w-sm w-full text-center hidden scale-90 transition-all duration-300">
+        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-check text-green-600 text-3xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Sent!</h3>
+        <p class="text-gray-600 mb-6">We've received your message and will get back to you shortly.</p>
+        <button onclick="closeModal('successMessage')" class="w-full bg-gray-100 text-gray-800 font-semibold px-6 py-3 rounded-xl hover:bg-gray-200 transition duration-300">
+            Close
+        </button>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorMessage" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 p-8 max-w-sm w-full text-center hidden scale-90 transition-all duration-300">
+        <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-exclamation text-red-600 text-3xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Error</h3>
+        <p id="errorText" class="text-gray-600 mb-6">Something went wrong.</p>
+        <button onclick="closeModal('errorMessage')" class="w-full bg-red-50 text-red-600 font-semibold px-6 py-3 rounded-xl hover:bg-red-100 transition duration-300">
+            Try Again
+        </button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 bg-gray-800 text-white w-12 h-12 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-black hover:-translate-y-1 z-40 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // --- UI Interactions ---
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // FIXED: Smooth Scroll & Prevent Default Refresh
+        // This intercepts all clicks on links starting with # to prevent page reload
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); // Stop the browser from refreshing/jumping
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Close mobile menu if it is open (handles mobile interaction)
+                    const menu = document.getElementById('mobile-menu');
+                    if (menu.classList.contains('open')) {
+                        toggleMobileMenu();
+                    }
+
+                    // Calculate offset for the fixed navbar (80px)
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    // Manually scroll smoothly
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Rating System
+        const stars = document.querySelectorAll('.rating-star');
+        const ratingText = document.getElementById('rating-text');
+        const ratingLabels = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+        let currentRating = 0;
+        
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                currentRating = index + 1;
+                updateStars(currentRating);
+                ratingText.textContent = ratingLabels[index];
+                ratingText.style.color = '#374151';
+            });
+            
+            // Hover effects
+            star.addEventListener('mouseenter', () => {
+                updateStars(index + 1, true);
+            });
+            
+            star.addEventListener('mouseleave', () => {
+                updateStars(currentRating);
+            });
+        });
+
+        function updateStars(count, isHover = false) {
+            stars.forEach((s, i) => {
+                if (i < count) {
+                    s.style.color = '#F59E0B'; // Gold
+                } else {
+                    s.style.color = '#D1D5DB'; // Gray
+                }
+            });
+        }
+
+        // Form Submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                showModal('errorMessage', 'Please enter a valid email address.');
+                return;
+            }
+            
+            if (currentRating === 0) {
+                showModal('errorMessage', 'Please select a star rating.');
+                return;
+            }
+
+            showModal('successMessage');
+        });
+
+        // Modal Handling
+        function showModal(id, text = null) {
+            const modal = document.getElementById(id);
+            const overlay = document.getElementById('overlay');
+            
+            if(text && id === 'errorMessage') {
+                document.getElementById('errorText').textContent = text;
+            }
+
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('scale-90');
+                modal.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const overlay = document.getElementById('overlay');
+            
+            modal.classList.remove('scale-100');
+            modal.classList.add('scale-90');
+            overlay.classList.add('opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                overlay.classList.add('hidden');
+                
+                if (id === 'successMessage') {
+                    document.getElementById('feedbackForm').reset();
+                    updateStars(0);
+                    currentRating = 0;
+                    ratingText.textContent = 'Select...';
+                }
+            }, 300);
+        }
+
+        // Scroll Effects
+        const nav = document.querySelector('nav');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            // Navbar shadow on scroll
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+
+            // Back to Top Button visibility
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        // --- Color Theme Randomizer (Preserved & Enhanced) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const palettes = [
+                { 
+                    name: 'green',
+                    headerFrom: 'from-emerald-500', headerTo: 'to-teal-600',
+                    iconBg: 'bg-emerald-100', iconText: 'text-emerald-600',
+                    btnGradientFrom: 'from-emerald-600', btnGradientTo: 'to-teal-700',
+                    hoverText: 'hover:text-emerald-600',
+                    focusRing: 'focus:ring-emerald-500'
+                },
+                { 
+                    name: 'purple',
+                    headerFrom: 'from-violet-500', headerTo: 'to-fuchsia-600',
+                    iconBg: 'bg-violet-100', iconText: 'text-violet-600',
+                    btnGradientFrom: 'from-violet-600', btnGradientTo: 'to-fuchsia-700',
+                    hoverText: 'hover:text-violet-600',
+                    focusRing: 'focus:ring-violet-500'
+                },
+                { 
+                    name: 'orange',
+                    headerFrom: 'from-orange-500', headerTo: 'to-red-500',
+                    iconBg: 'bg-orange-100', iconText: 'text-orange-600',
+                    btnGradientFrom: 'from-orange-600', btnGradientTo: 'to-red-600',
+                    hoverText: 'hover:text-orange-600',
+                    focusRing: 'focus:ring-orange-500'
+                },
+                { 
+                    name: 'blue', // Default-ish
+                    headerFrom: 'from-blue-500', headerTo: 'to-indigo-700',
+                    iconBg: 'bg-blue-100', iconText: 'text-blue-600',
+                    btnGradientFrom: 'from-blue-600', btnGradientTo: 'to-indigo-700',
+                    hoverText: 'hover:text-blue-600',
+                    focusRing: 'focus:ring-blue-500'
+                }
+            ];
+
+            // Pick random palette
+            const theme = palettes[Math.floor(Math.random() * palettes.length)];
+            
+            // Helper to safely replace classes
+            const applyClass = (selector, oldClass, newClass) => {
+                document.querySelectorAll(selector).forEach(el => {
+                    // If oldClass isn't strictly there, just add newClass (simplification)
+                    // but better to remove specific conflicting classes
+                    if (oldClass) el.classList.remove(oldClass);
+                    el.classList.add(newClass);
+                });
+            };
+
+            // 1. Header Gradient
+            const header = document.querySelector('header');
+            header.classList.remove('from-blue-500', 'to-indigo-700');
+            header.classList.add(theme.headerFrom, theme.headerTo);
+
+            // 2. Icons (Privacy, Contact, Support headers)
+            document.querySelectorAll('.icon-bg-target').forEach(el => {
+                el.classList.remove('bg-blue-100');
+                el.classList.add(theme.iconBg);
+            });
+            document.querySelectorAll('.icon-text-target').forEach(el => {
+                el.classList.remove('text-blue-600');
+                el.classList.add(theme.iconText);
+            });
+
+            // 3. Main Buttons (Submit)
+            const mainBtns = document.querySelectorAll('.btn-target');
+            mainBtns.forEach(btn => {
+                btn.classList.remove('from-blue-600', 'to-indigo-700');
+                btn.classList.add(theme.btnGradientFrom, theme.btnGradientTo);
+            });
+
+            // 4. Navbar Icon & Links Hover
+            document.querySelector('.nav-icon-bg').classList.remove('bg-blue-600');
+            // Use the dark end of gradient for solid bg
+            document.querySelector('.nav-icon-bg').classList.add(theme.iconText.replace('text-', 'bg-')); 
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('hover:text-blue-600');
+                link.classList.add(theme.hoverText);
+            });
+            document.querySelectorAll('.nav-mobile-link').forEach(link => {
+                link.classList.remove('hover:text-blue-600');
+                link.classList.add(theme.hoverText);
+            });
+
+            // 5. Input Focus Rings
+            document.querySelectorAll('.input-focus-target').forEach(inp => {
+                inp.classList.remove('focus:ring-blue-500');
+                inp.classList.add(theme.focusRing);
+            });
+
+            // 6. Header CTA Button Text
+            const ctaBtn = document.querySelector('.header-cta-btn');
+            ctaBtn.classList.remove('text-blue-600');
+            ctaBtn.classList.add(theme.iconText);
+
+            // 7. Contact Section Specifics
+            const contactIcon = document.querySelector('.contact-icon-target');
+            if(contactIcon) {
+                contactIcon.classList.remove('text-blue-500');
+                contactIcon.classList.add(theme.iconText.replace('600', '500'));
+            }
+            const contactLink = document.querySelector('.contact-link-target');
+            if(contactLink) {
+                contactLink.classList.remove('text-blue-700', 'hover:text-blue-900');
+                // Approximation for link colors based on theme
+                const baseColor = theme.name === 'green' ? 'text-emerald-700' : 
+                                  theme.name === 'purple' ? 'text-violet-700' :
+                                  theme.name === 'orange' ? 'text-orange-700' : 'text-blue-700';
+                contactLink.classList.add(baseColor);
+            }
+            // Contact box background light tint
+            const contactBox = document.querySelector('.contact-bg-target');
+            if(contactBox) {
+                contactBox.classList.remove('bg-blue-50', 'border-blue-100');
+                const bgTint = theme.name === 'green' ? 'bg-emerald-50' : 
+                               theme.name === 'purple' ? 'bg-violet-50' :
+                               theme.name === 'orange' ? 'bg-orange-50' : 'bg-blue-50';
+                contactBox.classList.add(bgTint, 'border-gray-100');
+            }
+        });
+    </script>
+</body>
+</html>
